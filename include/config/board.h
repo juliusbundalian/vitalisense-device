@@ -19,8 +19,8 @@ constexpr int displayCs = 10;
 constexpr int displayDc = 9;
 constexpr int displayReset = 14;
 constexpr int touchCs = 7;
-constexpr int modemRx = 18;
-constexpr int modemTx = 17;
+constexpr int modemRx = 17;
+constexpr int modemTx = 18;
 constexpr int statusLed = 38;
 
 #if !defined(WAVESHARE_REVISION)
