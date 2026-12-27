@@ -1,0 +1,12 @@
+# Vitali-Sense device
+
+The first milestone is a set of independent bench programs for the Waveshare ESP32-S3 A7670E 4G. Each PlatformIO environment selects one entry point under `hardware_tests/`. Shared register access, conversion and peripheral code live in `include/drivers/`, board assignments in `include/config/`, and network probes in `include/services/`. Serial diagnostics use 115200 baud. See [bench procedures](../HARDWARE_TESTING.md).
+
+## Integration sequence
+
+1. Record board revision, module markings, supply measurements and observed results per test. Confirm the contact geometry and power budget under load. Resolve failures before integrating the corresponding hardware.
+2. Add a dedicated firmware environment with an entry point under `src/`. Reuse the drivers in a timed sensor manager. Drain PPG FIFO independently of display and network work. Timestamp samples on a monotonic clock, reject gaps and contact loss, and retry failed devices. Synchronize filtered PPG, skin temperature and GSR windows. Validate preliminary estimates against reference instruments. Keep HRV, respiration and stress analysis optional and quality-gated. Blood pressure requires a separate calibration and validation method.
+3. Keep touchscreen rendering and touch calibration separate from session control. Show startup, sensor, battery and network status, then authorized session selection, contact, progress, results, diagnostics and sync status. Bind each measurement to a fresh approved session. Clear session state when it ends.
+4. Review vitalisense-web read-only before defining the contract. Confirm Firebase Auth, Firestore models and rules, device registration, Functions endpoints, Hosting, authorization and error handling. Document gaps and obtain agreement before implementing ingestion. Use device credentials and verified HTTPS, never administrative keys.
+5. Queue valid records durably with device, measurement and session IDs, timestamp, sensor values, derived estimates, quality, firmware version and sync state. Prefer configurable Wi-Fi or LTE with reconnect and bounded backoff. Verify receipt for the exact measurement ID before removal. Require server-side idempotency and test interruption, reboot and duplicate delivery.
+6. Verify simultaneous sampling, touch latency, power stability, memory and endurance. Compare with reference devices and trace an authorized record from acquisition to retrieval. Report bench observations separately from clinical validation.
