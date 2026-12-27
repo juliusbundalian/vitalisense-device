@@ -3,7 +3,7 @@
 #include "conversions.h"
 
 namespace ads1115 {
-constexpr uint8_t address = 0x48;
+constexpr uint8_t address = ADS1115_ADDRESS;
 
 // Single-shot A0 to GND, +/-4.096 V, 128 SPS, comparator disabled.
 inline bool sample(int16_t &counts, float &volts) {

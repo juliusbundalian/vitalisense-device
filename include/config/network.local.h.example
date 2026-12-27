@@ -1,0 +1,4 @@
+#pragma once
+#define TEST_WIFI_SSID ""
+#define TEST_WIFI_PASSWORD ""
+#define TEST_LTE_APN ""

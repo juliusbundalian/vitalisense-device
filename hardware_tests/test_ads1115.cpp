@@ -3,7 +3,7 @@
 void setup() {
     Serial.begin(115200);
     delay(500);
-    Serial.println("ADS1115 at 0x48, A0 single-ended");
+    Serial.printf("ADS1115 at 0x%02X, A0 single-ended\n", ads1115::address);
 }
 
 void loop() {

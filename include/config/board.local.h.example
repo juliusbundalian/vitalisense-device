@@ -1,0 +1,6 @@
+#pragma once
+// Uncomment exactly one after checking the physical board.
+// #define WAVESHARE_REVISION 1
+// #define WAVESHARE_REVISION 2
+// For ADDR tied to VDD on the shared sensor bus
+// #define ADS1115_ADDRESS 0x49

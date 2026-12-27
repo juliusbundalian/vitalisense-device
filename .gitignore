@@ -18,6 +18,7 @@ __pycache__/
 .env*
 !.env.example
 *.local.*
+!include/config/*.local.h.example
 **/secrets.h
 *.pem
 *.key

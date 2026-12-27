@@ -6,6 +6,10 @@
 
 namespace board {
 // Proposed external header mapping. Leave the camera disconnected.
+#ifndef ADS1115_ADDRESS
+#define ADS1115_ADDRESS 0x48
+#endif
+static_assert(ADS1115_ADDRESS >= 0x48 && ADS1115_ADDRESS <= 0x4b, "Check ADS1115 ADDR");
 constexpr int sda = 1;
 constexpr int scl = 8;
 constexpr int spiClock = 12;

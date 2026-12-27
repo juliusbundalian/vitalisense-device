@@ -3,7 +3,7 @@
 void setup() {
     Serial.begin(115200);
     delay(500);
-    Serial.println("Grove GSR via ADS1115 A0, 0x48");
+    Serial.printf("Grove GSR via ADS1115 A0, 0x%02X\n", ads1115::address);
     Serial.println("Use battery-only power for electrodes. Check signal with a resistor first.");
 }
 
