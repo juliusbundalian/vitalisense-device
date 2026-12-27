@@ -30,10 +30,10 @@
 
 **Interfaces:** Each target exports `void setup()` and `void loop()`. Shared register reads return success separately from output. ADC and gauge conversions use raw register words.
 
-- [ ] Check the missing entry points and conversion functions fail verification.
-- [ ] Implement single-source filters, revision selection, bounded bus access and conversion checks. Capture optical samples in complete windows.
-- [ ] Build each target with `pio run -e NAME`. Expect successful linking and one setup/loop pair. Check signed temperature, ADC scale and gauge scaling on the host.
-- [ ] Commit sensor and power diagnostics.
+- [x] Check the missing entry points and conversion functions fail verification.
+- [x] Implement single-source filters, revision selection, bounded bus access and conversion checks. Capture optical samples in complete windows.
+- [x] Build each target with `pio run -e NAME`. Expect successful linking and one setup/loop pair. Check signed temperature, ADC scale and gauge scaling on the host.
+- [x] Commit sensor and power diagnostics.
 
 ### Task 2: Display and communications
 
@@ -41,15 +41,16 @@
 
 **Interfaces:** Use board SPI definitions and modem UART pins. Keep network settings local. Require a response from a remote endpoint.
 
-- [ ] Verify missing sketch builds fail.
-- [ ] Add display pattern and touch samples. Check Wi-Fi scan, connection and HTTP response. Check modem, SIM, LTE registration and HTTP result.
-- [ ] Build each target independently. Expect four linked images. Check missing configuration paths.
-- [ ] Commit display and connectivity tests.
+- [x] Verify missing sketch builds fail.
+- [x] Add display pattern and touch samples. Check Wi-Fi scan, connection and HTTP response. Check modem, SIM, LTE registration and HTTP result.
+- [x] Build each target independently. Expect four linked images. Check missing configuration paths.
+- [x] Commit display and connectivity tests.
 
 ### Task 3: Verification and handoff
 
 **Files:** `HARDWARE_TESTING.md`, `README.md`.
 
-- [ ] Run `pio run` and inspect all eleven results. Check Git for generated files and secrets.
-- [ ] Document wiring, expected readings, failure modes and physical test steps. Record evidence and limitations.
-- [ ] Commit the bench guide. Await hardware results before integration.
+- [x] Run `pio run` and inspect all eleven results. Check Git for generated files and secrets.
+- [x] Document wiring, expected readings, failure modes and physical test steps. Record evidence and limitations.
+- [x] Commit the bench guide.
+- [ ] Record physical results and resolve failures before integration.
